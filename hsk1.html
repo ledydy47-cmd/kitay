@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>HSK 1 · Ключи и слова</title>
+<style>
+  :root{
+    --orange:#f7a821; --orange-dark:#e08e00; --amber-light:#fff4dc;
+    --text:#2b2116; --text-soft:#6b5c48; --card:#ffffff; --border:#eadfc9;
+    --green:#3ea86b; --red:#e05a4e; --blue:#4a7fc9; --radius:14px;
+    --key-bg:#ffe3ab; --fill-bg:#f1ede4;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--amber-light);color:var(--text);padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  header{position:sticky;top:0;z-index:20;background:var(--orange);color:#fff;padding:14px 16px calc(10px + env(safe-area-inset-bottom));padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  header h1{font-size:18px;margin:0;font-weight:700;}
+  header .sub{font-size:12px;opacity:.9;margin-top:2px;}
+  main{max-width:640px;margin:0 auto;padding:14px 12px 24px;}
+  .screen{display:none;animation:fade .18s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  nav.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:#fff;border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.06);}
+  nav.tabbar button{flex:1;border:none;background:none;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-soft);font-size:11.5px;font-weight:600;}
+  nav.tabbar button .ic{font-size:20px;line-height:1;}
+  nav.tabbar button.active{color:var(--orange-dark);}
+  h2.section-title{font-size:17px;margin:4px 0 10px;color:var(--text);}
+  h3.batch-title{font-size:15px;margin:18px 0 8px;color:var(--orange-dark);display:flex;align-items:center;gap:8px;}
+  h3.batch-title .num{background:var(--orange);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+  .searchbox{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--border);font-size:15px;margin-bottom:12px;background:#fff;}
+
+  .key-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;cursor:pointer;}
+  .key-top{display:flex;align-items:center;gap:12px;}
+  .key-hanzi{font-size:28px;font-weight:700;color:var(--orange-dark);background:var(--amber-light);border-radius:10px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .key-info{flex:1;min-width:0;}
+  .key-info .pin{font-size:13px;color:var(--text-soft);}
+  .key-info .name{font-size:15.5px;font-weight:700;}
+  .key-forms{display:none;margin-top:10px;}
+  .key-card.open .key-forms{display:block;}
+  .form-row{background:var(--amber-light);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13px;line-height:1.45;}
+  .form-row b{font-size:16px;color:var(--orange-dark);margin-right:6px;}
+
+  .word-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:9px;}
+  .word-head{display:flex;align-items:center;gap:12px;}
+  .word-hanzi{font-size:26px;font-weight:700;width:52px;text-align:center;flex-shrink:0;}
+  .word-body{flex:1;min-width:0;}
+  .word-pinyin{font-size:14px;color:var(--orange-dark);font-weight:700;}
+  .word-ru-read{font-size:12.5px;color:var(--text-soft);}
+  .word-meaning{font-size:14.5px;margin-top:2px;}
+  .breakdown{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .part{font-size:13px;border-radius:8px;padding:4px 8px;font-weight:600;}
+  .part.k{background:var(--key-bg);color:var(--orange-dark);}
+  .part.f{background:var(--fill-bg);color:var(--text-soft);}
+  .plus{color:var(--text-soft);font-size:12px;}
+
+  .learn-wrap{display:flex;flex-direction:column;align-items:center;min-height:60vh;justify-content:center;}
+  .progress{font-size:12.5px;color:var(--text-soft);margin-bottom:8px;text-align:center;}
+  .progress-bar{height:5px;background:var(--border);border-radius:3px;width:100%;max-width:340px;margin:0 auto 16px;overflow:hidden;}
+  .progress-bar .fill{height:100%;background:var(--orange);transition:width .25s;}
+  .flip-card{width:100%;max-width:340px;background:#fff;border:1px solid var(--border);border-radius:20px;padding:26px 20px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.06);}
+  .flip-card .badge{font-size:12px;color:var(--orange-dark);font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+  .flip-card .big{font-size:50px;font-weight:700;margin:12px 0 6px;}
+  .flip-card .pin{font-size:19px;color:var(--orange-dark);font-weight:700;}
+  .flip-card .ru{font-size:14px;color:var(--text-soft);margin-top:2px;}
+  .flip-card .meaning{font-size:17px;margin-top:12px;font-weight:600;}
+  .flip-card .desc{font-size:13.5px;color:var(--text-soft);margin-top:12px;line-height:1.5;text-align:left;}
+  .flip-card .story{margin-top:16px;font-size:15px;line-height:1.6;background:var(--amber-light);border-radius:12px;padding:12px;}
+  .flip-card .story .plusrow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .story-chip{background:#fff;border:1px solid var(--border);border-radius:10px;padding:6px 10px;text-align:center;min-width:56px;}
+  .story-chip .h{font-size:22px;font-weight:700;color:var(--orange-dark);}
+  .story-chip .m{font-size:11px;color:var(--text-soft);}
+  .arrow{font-size:18px;color:var(--text-soft);}
+  .form-list-mini{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+  .chip{font-size:12.5px;background:var(--amber-light);border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text);}
+  .nav-buttons{display:flex;gap:10px;margin-top:18px;width:100%;max-width:340px;}
+  .nav-buttons button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:700;font-size:14.5px;}
+  .btn-secondary{background:#fff;border:1px solid var(--border) !important;color:var(--text);}
+  .btn-primary{background:var(--orange);color:#fff;}
+  .restart-link{margin-top:16px;font-size:12.5px;color:var(--text-soft);text-decoration:underline;background:none;border:none;}
+
+  .test-setup{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
+  .test-setup label{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0;}
+  .test-setup select{padding:8px;border-radius:8px;border:1px solid var(--border);font-size:14px;}
+  .big-btn{width:100%;padding:13px;border:none;border-radius:12px;background:var(--orange);color:#fff;font-weight:700;font-size:15px;margin-top:14px;}
+  .quiz-q{text-align:center;margin-top:6px;}
+  .quiz-hanzi{font-size:44px;font-weight:700;margin:16px 0 6px;}
+  .quiz-combo{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 6px;}
+  .quiz-hint{font-size:13px;color:var(--text-soft);margin-bottom:16px;}
+  .quiz-opts{display:flex;flex-direction:column;gap:10px;}
+  .opt-btn{padding:13px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:15px;text-align:left;}
+  .opt-btn.correct{background:#e7f6ec;border-color:var(--green);color:var(--green);font-weight:700;}
+  .opt-btn.wrong{background:#fdeceb;border-color:var(--red);color:var(--red);font-weight:700;}
+  .quiz-progress{font-size:12.5px;color:var(--text-soft);text-align:center;margin-bottom:6px;}
+  .score-screen{text-align:center;padding:30px 10px;}
+  .score-screen .num{font-size:46px;font-weight:800;color:var(--orange-dark);}
+  .mistake-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;text-align:left;font-size:13.5px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="screenTitle">Ключи HSK 1</h1>
+    <div class="sub">24 ключа · 6 пачек · 150 слов</div>
+  </div>
+</header>
+
+<main>
+  <section class="screen active" id="screen-keys">
+    <h2 class="section-title">Ключи по пачкам</h2>
+    <div id="keysList"></div>
+  </section>
+
+  <section class="screen" id="screen-words">
+    <h2 class="section-title">Все слова HSK 1</h2>
+    <input class="searchbox" id="wordSearch" placeholder="Поиск по иероглифу, пиньиню или переводу…">
+    <div id="wordsList"></div>
+  </section>
+
+  <section class="screen" id="screen-learn">
+    <div class="learn-wrap" id="learnWrap"></div>
+  </section>
+
+  <section class="screen" id="screen-test">
+    <div id="testArea"></div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-tab="keys" class="active"><span class="ic">🔑</span>Ключи</button>
+  <button data-tab="words"><span class="ic">📖</span>Слова</button>
+  <button data-tab="learn"><span class="ic">🎓</span>Обучение</button>
+  <button data-tab="test"><span class="ic">📝</span>Тест</button>
+</nav>
+
+<script>
+/* ==================== ДАННЫЕ: КЛЮЧИ (24 шт, 6 пачек по 4) ==================== */
+const KEYS = [
+// Пачка 0 — Люди
+{id:1, hanzi:"人", pinyin:"rén", ru:"жэнь", meaning:"человек",
+ forms:[
+   {form:"人", desc:"самостоятельно — слово «人» «человек»"},
+   {form:"亻", desc:"слева от других частей, сжимается: 你 (ты), 他 (он), 们 (суффикс мн.ч.: 我们), 住 (жить), 做 (делать), 认识 (认 = 讠+人, «знать»), 坐 (坐 = два человека на земле, «сидеть»)"}
+ ]},
+{id:2, hanzi:"女", pinyin:"nǚ", ru:"нюй", meaning:"женщина",
+ forms:[
+   {form:"女", desc:"форма не меняется — всегда «女», обычно слева или сверху: 好 (好 = 女+子), 她 (она), 妈妈 (妈 = 女+马), 小姐 (姐 = 女+且)"}
+ ]},
+{id:3, hanzi:"子", pinyin:"zǐ", ru:"цзы", meaning:"ребёнок / сын",
+ forms:[
+   {form:"子", desc:"самостоятельно — «儿子» сын/ребёнок"},
+   {form:"-子", desc:"как суффикс существительных: 桌子 (стол), 椅子 (стул), 杯子 (чашка)"},
+   {form:"⼦ (сверху/снизу)", desc:"как часть внутри иероглифа: 好 (好=女+子), 字 (字=宀+子), 学 (学=...+子)"}
+ ]},
+{id:4, hanzi:"口", pinyin:"kǒu", ru:"коу", meaning:"рот",
+ forms:[
+   {form:"口", desc:"самостоятельно и как часть слева/справа/сверху: 叫 (звать), 吗 (吗=口+马), 呢, 喝 (пить), 吃 (есть), 和 (和=禾+口), 号 (号=口+丂), 名字 (名=夕+口), 听 (听=口+斤)"}
+ ]},
+// Пачка 1 — Природа
+{id:5, hanzi:"木", pinyin:"mù", ru:"му", meaning:"дерево",
+ forms:[
+   {form:"木", desc:"самостоятельно «дерево», часть слов: 本 (本=木+一, книга), 桌子 (桌=占+木, стол), 椅子 (椅=木+奇, стул), 机 (机=木+几, 飞机 самолёт)"}
+ ]},
+{id:6, hanzi:"水", pinyin:"shuǐ", ru:"шуй", meaning:"вода",
+ forms:[
+   {form:"水", desc:"самостоятельно «水» вода, а также в 水果 (фрукты)"},
+   {form:"氵", desc:"слева, сжимается в три капли: 汉语 (汉=氵+又), 没 (没=氵+殳, «нет»), 漂亮 (漂=氵+票, «красивый»)"}
+ ]},
+{id:7, hanzi:"日", pinyin:"rì", ru:"жи", meaning:"солнце / день",
+ forms:[
+   {form:"日", desc:"самостоятельно «солнце/день», часть слов: 时候 (时=日+寸), 明天 (明=日+月), 星期 (星=日+生)"}
+ ]},
+{id:8, hanzi:"月", pinyin:"yuè", ru:"юэ", meaning:"луна / месяц",
+ forms:[
+   {form:"月", desc:"самостоятельно «月» месяц, часть слов: 明天 (明=日+月, «яркий день»), 朋友 (朋=月+月, «две луны рядом» = друзья), 星期 (期=其+月)"}
+ ]},
+// Пачка 2 — Тело и разум
+{id:9, hanzi:"心", pinyin:"xīn", ru:"синь", meaning:"сердце",
+ forms:[
+   {form:"心", desc:"самостоятельно «сердце», снизу в слове 想 (想=相+心, «думать/хотеть» — думаешь сердцем и глазами)"},
+   {form:"忄", desc:"слева в более сложных словах (за пределами HSK 1, но принцип тот же)"}
+ ]},
+{id:10, hanzi:"手", pinyin:"shǒu", ru:"шоу", meaning:"рука",
+ forms:[
+   {form:"手", desc:"самостоятельно «рука», сверху (в изменённом виде) в слове 看 (看 = рука над глазом, «смотреть»)"},
+   {form:"扌", desc:"слева: 打电话 (打=扌+丁, «звонить»)"}
+ ]},
+{id:11, hanzi:"目", pinyin:"mù", ru:"му", meaning:"глаз",
+ forms:[
+   {form:"目", desc:"самостоятельно «глаз», часть слова 看 (看 = 手+目, «смотреть») и 睡觉 (觉 сверху похож на 见/目)"}
+ ]},
+{id:12, hanzi:"见", pinyin:"jiàn", ru:"цзянь", meaning:"видеть",
+ forms:[
+   {form:"见", desc:"самостоятельно «видеть»: 看见 (увидеть), 再见 (再+见, «до свидания», буквально «увидеться снова»), 现在 (现=王+见)"}
+ ]},
+// Пачка 3 — Числа и формы
+{id:13, hanzi:"一", pinyin:"yī", ru:"и", meaning:"один / черта",
+ forms:[
+   {form:"一", desc:"самостоятельно «один», а также верхняя горизонтальная черта в других иероглифах: 天 (天=一+大), 本 (本=木+一)"}
+ ]},
+{id:14, hanzi:"十", pinyin:"shí", ru:"ши", meaning:"десять",
+ forms:[
+   {form:"十", desc:"самостоятельно «десять», часть слова 什么 (什=亻+十, «что»)"}
+ ]},
+{id:15, hanzi:"大", pinyin:"dà", ru:"да", meaning:"большой",
+ forms:[
+   {form:"大", desc:"самостоятельно «大» большой, часть слов: 太 (太=大+丶, «слишком»), 天 (天=一+大, отсюда 今天/明天/昨天/天气)"}
+ ]},
+{id:16, hanzi:"小", pinyin:"xiǎo", ru:"сяо", meaning:"маленький",
+ forms:[
+   {form:"小", desc:"самостоятельно «小» маленький, часть слов: 少 (少=小+丨, «мало»), 小姐 (барышня)"}
+ ]},
+// Пачка 4 — Служебные ключи
+{id:17, hanzi:"讠", pinyin:"yán", ru:"янь", meaning:"речь",
+ forms:[
+   {form:"讠", desc:"всегда слева, значит «связано с речью»: 说 (говорить), 请 (пожалуйста), 谢谢 (спасибо), 认识 (认=讠+人, знать), 读 (читать), 语 (汉语), 谁 (кто)"}
+ ]},
+{id:18, hanzi:"门", pinyin:"mén", ru:"мэнь", meaning:"дверь",
+ forms:[
+   {form:"门", desc:"самостоятельно «дверь», часть слова 们 (们=亻+门, суффикс множественного числа у людей: 我们, 你们, 他们)"}
+ ]},
+{id:19, hanzi:"土", pinyin:"tǔ", ru:"ту", meaning:"земля",
+ forms:[
+   {form:"土", desc:"самостоятельно «земля», часть слов: 在 (在=土+ナ, «находиться»), 块 (块=土+夬, «кусок»), 坐 (坐 = люди+土, «сидеть на земле»)"}
+ ]},
+{id:20, hanzi:"马", pinyin:"mǎ", ru:"ма", meaning:"лошадь",
+ forms:[
+   {form:"马", desc:"самостоятельно «лошадь», а ещё частый звуковой элемент (фонетик): 妈妈 (妈=女+马, «мама»), 吗 (吗=口+马, вопросит. частица)"}
+ ]},
+// Пачка 5 — Быт
+{id:21, hanzi:"饣", pinyin:"shí", ru:"ши", meaning:"еда",
+ forms:[
+   {form:"饣", desc:"слева, значит «связано с едой»: 米饭 (饭=饣+反, рис), 饭店 (ресторан)"}
+ ]},
+{id:22, hanzi:"犭", pinyin:"quǎn", ru:"цюань", meaning:"животное (собака)",
+ forms:[
+   {form:"犭", desc:"слева, значит «животное»: 猫 (猫=犭+苗, кот), 狗 (狗=犭+句, собака)"}
+ ]},
+{id:23, hanzi:"衣", pinyin:"yī", ru:"и", meaning:"одежда",
+ forms:[
+   {form:"衣", desc:"самостоятельно в слове 衣服 «одежда»"}
+ ]},
+{id:24, hanzi:"钅", pinyin:"jīn", ru:"цзинь", meaning:"металл",
+ forms:[
+   {form:"钅", desc:"слева, значит «сделано из металла»: 钱 (钱=钅+戋, деньги — раньше монеты были металлическими), 分钟 (钟=钅+中)"}
+ ]},
+];
+const BATCH_NAMES = ["Люди","Природа","Тело и разум","Числа и формы","Служебные ключи","Быт"];
+function batchOfKey(keyId){ return Math.floor((keyId-1)/4); }
+function keyById(id){ return KEYS.find(k=>k.id===id); }
+const BATCHES = BATCH_NAMES.map((name,i)=>({name, keys: KEYS.filter(k=>batchOfKey(k.id)===i)}));
+
+/* ==================== ДАННЫЕ: СЛОВА (150 шт) ==================== */
+// parts: null => слово без явного разбора (учим целиком). Иначе массив {t:текст, k:id ключа|null}
+const WORDS = [
+{id:1,hanzi:"我",pinyin:"wǒ",ru:"во",meaning:"я",parts:null},
+{id:2,hanzi:"我们",pinyin:"wǒmen",ru:"во мэнь",meaning:"мы",parts:[{t:"我",k:null},{t:"们",k:18}]},
+{id:3,hanzi:"你",pinyin:"nǐ",ru:"ни",meaning:"ты",parts:[{t:"亻",k:1},{t:"尔",k:null}]},
+{id:4,hanzi:"他",pinyin:"tā",ru:"та",meaning:"он",parts:[{t:"亻",k:1},{t:"也",k:null}]},
+{id:5,hanzi:"她",pinyin:"tā",ru:"та",meaning:"она",parts:[{t:"女",k:2},{t:"也",k:null}]},
+{id:6,hanzi:"这 / 这儿",pinyin:"zhè / zhèr",ru:"чжэ / чжэр",meaning:"это / здесь",parts:null},
+{id:7,hanzi:"那 / 那儿",pinyin:"nà / nàr",ru:"на / нар",meaning:"то / там",parts:null},
+{id:8,hanzi:"哪",pinyin:"nǎ",ru:"на",meaning:"который, какой",parts:[{t:"口",k:4},{t:"那",k:null}]},
+{id:9,hanzi:"哪儿",pinyin:"nǎr",ru:"нар",meaning:"где",parts:[{t:"口",k:4},{t:"那儿",k:null}]},
+{id:10,hanzi:"谁",pinyin:"shéi",ru:"шэй",meaning:"кто",parts:[{t:"讠",k:17},{t:"隹",k:null}]},
+{id:11,hanzi:"什么",pinyin:"shénme",ru:"шэньмэ",meaning:"что",parts:[{t:"亻",k:1},{t:"十",k:14},{t:"么",k:null}]},
+{id:12,hanzi:"多少",pinyin:"duōshao",ru:"дуошао",meaning:"сколько (много)",parts:null},
+{id:13,hanzi:"几",pinyin:"jǐ",ru:"цзи",meaning:"сколько (мало)",parts:null},
+{id:14,hanzi:"怎么",pinyin:"zěnme",ru:"цзэньмэ",meaning:"как",parts:null},
+{id:15,hanzi:"怎么样",pinyin:"zěnmeyàng",ru:"цзэньмэян",meaning:"как насчёт",parts:null},
+{id:16,hanzi:"一",pinyin:"yī",ru:"и",meaning:"один",parts:[{t:"一",k:13}]},
+{id:17,hanzi:"二",pinyin:"èr",ru:"эр",meaning:"два",parts:[{t:"一",k:13},{t:"一",k:13}]},
+{id:18,hanzi:"三",pinyin:"sān",ru:"сань",meaning:"три",parts:[{t:"一",k:13},{t:"一",k:13},{t:"一",k:13}]},
+{id:19,hanzi:"四",pinyin:"sì",ru:"сы",meaning:"четыре",parts:null},
+{id:20,hanzi:"五",pinyin:"wǔ",ru:"у",meaning:"пять",parts:null},
+{id:21,hanzi:"六",pinyin:"liù",ru:"лю",meaning:"шесть",parts:null},
+{id:22,hanzi:"七",pinyin:"qī",ru:"ци",meaning:"семь",parts:null},
+{id:23,hanzi:"八",pinyin:"bā",ru:"ба",meaning:"восемь",parts:null},
+{id:24,hanzi:"九",pinyin:"jiǔ",ru:"цзю",meaning:"девять",parts:null},
+{id:25,hanzi:"十",pinyin:"shí",ru:"ши",meaning:"десять",parts:[{t:"十",k:14}]},
+{id:26,hanzi:"个",pinyin:"gè",ru:"гэ",meaning:"штука (сч. слово)",parts:null},
+{id:27,hanzi:"岁",pinyin:"suì",ru:"суй",meaning:"год (возраст)",parts:null},
+{id:28,hanzi:"本",pinyin:"běn",ru:"бэнь",meaning:"экземпляр (для книг)",parts:[{t:"木",k:5},{t:"一",k:13}]},
+{id:29,hanzi:"些",pinyin:"xiē",ru:"сье",meaning:"несколько",parts:null},
+{id:30,hanzi:"块",pinyin:"kuài",ru:"куай",meaning:"юань; кусок",parts:[{t:"土",k:19},{t:"夬",k:null}]},
+{id:31,hanzi:"不",pinyin:"bù",ru:"бу",meaning:"не",parts:null},
+{id:32,hanzi:"没",pinyin:"méi",ru:"мэй",meaning:"не (для «иметь»)",parts:[{t:"氵",k:6},{t:"殳",k:null}]},
+{id:33,hanzi:"很",pinyin:"hěn",ru:"хэнь",meaning:"очень",parts:null},
+{id:34,hanzi:"太",pinyin:"tài",ru:"тай",meaning:"слишком",parts:[{t:"大",k:15},{t:"丶",k:null}]},
+{id:35,hanzi:"都",pinyin:"dōu",ru:"доу",meaning:"все, оба",parts:null},
+{id:36,hanzi:"一点儿",pinyin:"yìdiǎnr",ru:"идяньр",meaning:"немного",parts:[{t:"一",k:13},{t:"点儿",k:null}]},
+{id:37,hanzi:"和",pinyin:"hé",ru:"хэ",meaning:"и (союз)",parts:[{t:"禾",k:null},{t:"口",k:4}]},
+{id:38,hanzi:"在",pinyin:"zài",ru:"цзай",meaning:"в, на (нахождение)",parts:[{t:"ナ",k:null},{t:"土",k:19}]},
+{id:39,hanzi:"的",pinyin:"de",ru:"дэ",meaning:"частица принадлежности",parts:null},
+{id:40,hanzi:"了",pinyin:"le",ru:"лэ",meaning:"частица завершённости",parts:null},
+{id:41,hanzi:"吗",pinyin:"ma",ru:"ма",meaning:"вопросительная частица",parts:[{t:"口",k:4},{t:"马",k:20}]},
+{id:42,hanzi:"呢",pinyin:"ne",ru:"нэ",meaning:"вопросительная частица",parts:[{t:"口",k:4},{t:"尼",k:null}]},
+{id:43,hanzi:"喂",pinyin:"wèi",ru:"вэй",meaning:"алло",parts:[{t:"口",k:4},{t:"畏",k:null}]},
+{id:44,hanzi:"家",pinyin:"jiā",ru:"цзя",meaning:"дом, семья",parts:null},
+{id:45,hanzi:"学校",pinyin:"xuéxiào",ru:"сюэсяо",meaning:"школа",parts:[{t:"学(⺍冖+子)",k:3},{t:"校(木+交)",k:5}]},
+{id:46,hanzi:"饭店",pinyin:"fàndiàn",ru:"фаньдянь",meaning:"ресторан",parts:[{t:"饭(饣+反)",k:21},{t:"店",k:null}]},
+{id:47,hanzi:"商店",pinyin:"shāngdiàn",ru:"шандянь",meaning:"магазин",parts:null},
+{id:48,hanzi:"医院",pinyin:"yīyuàn",ru:"июань",meaning:"больница",parts:null},
+{id:49,hanzi:"中国",pinyin:"Zhōngguó",ru:"чжунго",meaning:"Китай",parts:null},
+{id:50,hanzi:"北京",pinyin:"Běijīng",ru:"бэйцзин",meaning:"Пекин",parts:null},
+{id:51,hanzi:"上",pinyin:"shàng",ru:"шан",meaning:"верх, наверху",parts:null},
+{id:52,hanzi:"下",pinyin:"xià",ru:"ся",meaning:"низ, внизу",parts:null},
+{id:53,hanzi:"前面",pinyin:"qiánmiàn",ru:"цяньмянь",meaning:"перед, впереди",parts:null},
+{id:54,hanzi:"后面",pinyin:"hòumiàn",ru:"хоумянь",meaning:"зад, позади",parts:null},
+{id:55,hanzi:"里",pinyin:"lǐ",ru:"ли",meaning:"внутри",parts:null},
+{id:56,hanzi:"今天",pinyin:"jīntiān",ru:"цзиньтянь",meaning:"сегодня",parts:[{t:"今",k:null},{t:"天(一+大)",k:15}]},
+{id:57,hanzi:"明天",pinyin:"míngtiān",ru:"минтянь",meaning:"завтра",parts:[{t:"日",k:7},{t:"月",k:8},{t:"天(一+大)",k:15}]},
+{id:58,hanzi:"昨天",pinyin:"zuótiān",ru:"цзотянь",meaning:"вчера",parts:[{t:"日",k:7},{t:"乍",k:null},{t:"天(一+大)",k:15}]},
+{id:59,hanzi:"上午",pinyin:"shàngwǔ",ru:"шанву",meaning:"утро",parts:null},
+{id:60,hanzi:"中午",pinyin:"zhōngwǔ",ru:"чжунву",meaning:"полдень",parts:null},
+{id:61,hanzi:"下午",pinyin:"xiàwǔ",ru:"сяву",meaning:"день (после полудня)",parts:null},
+{id:62,hanzi:"年",pinyin:"nián",ru:"нянь",meaning:"год",parts:null},
+{id:63,hanzi:"月",pinyin:"yuè",ru:"юэ",meaning:"месяц",parts:[{t:"月",k:8}]},
+{id:64,hanzi:"号",pinyin:"hào",ru:"хао",meaning:"число (дата)",parts:[{t:"口",k:4},{t:"丂",k:null}]},
+{id:65,hanzi:"星期",pinyin:"xīngqī",ru:"синци",meaning:"неделя",parts:[{t:"星(日+生)",k:7},{t:"期(其+月)",k:8}]},
+{id:66,hanzi:"点",pinyin:"diǎn",ru:"дянь",meaning:"час (о времени)",parts:null},
+{id:67,hanzi:"分钟",pinyin:"fēnzhōng",ru:"фэньчжун",meaning:"минута",parts:[{t:"分",k:null},{t:"钟(钅+中)",k:24}]},
+{id:68,hanzi:"现在",pinyin:"xiànzài",ru:"сяньцзай",meaning:"сейчас",parts:[{t:"现(王+见)",k:12},{t:"在(ナ+土)",k:19}]},
+{id:69,hanzi:"时候",pinyin:"shíhou",ru:"шихоу",meaning:"время, момент",parts:[{t:"时(日+寸)",k:7},{t:"候",k:null}]},
+{id:70,hanzi:"爸爸",pinyin:"bàba",ru:"баба",meaning:"папа",parts:null},
+{id:71,hanzi:"妈妈",pinyin:"māma",ru:"мама",meaning:"мама",parts:[{t:"女",k:2},{t:"马",k:20}]},
+{id:72,hanzi:"儿子",pinyin:"érzi",ru:"эрцзы",meaning:"сын",parts:[{t:"儿",k:null},{t:"子",k:3}]},
+{id:73,hanzi:"女儿",pinyin:"nǚ'ér",ru:"нюйэр",meaning:"дочь",parts:[{t:"女",k:2},{t:"儿",k:null}]},
+{id:74,hanzi:"老师",pinyin:"lǎoshī",ru:"лаоши",meaning:"учитель",parts:null},
+{id:75,hanzi:"学生",pinyin:"xuésheng",ru:"сюэшэн",meaning:"ученик",parts:[{t:"学(⺍冖+子)",k:3},{t:"生",k:null}]},
+{id:76,hanzi:"同学",pinyin:"tóngxué",ru:"тунсюэ",meaning:"соученик",parts:[{t:"同",k:null},{t:"学(⺍冖+子)",k:3}]},
+{id:77,hanzi:"朋友",pinyin:"péngyou",ru:"пэнъю",meaning:"друг",parts:[{t:"朋(月+月)",k:8},{t:"友",k:null}]},
+{id:78,hanzi:"医生",pinyin:"yīshēng",ru:"ишэн",meaning:"врач",parts:null},
+{id:79,hanzi:"先生",pinyin:"xiānsheng",ru:"сяньшэн",meaning:"господин",parts:null},
+{id:80,hanzi:"小姐",pinyin:"xiǎojiě",ru:"сяоцзе",meaning:"барышня, госпожа",parts:[{t:"小",k:16},{t:"姐(女+且)",k:2}]},
+{id:81,hanzi:"衣服",pinyin:"yīfu",ru:"ифу",meaning:"одежда",parts:[{t:"衣",k:23},{t:"服",k:null}]},
+{id:82,hanzi:"水",pinyin:"shuǐ",ru:"шуй",meaning:"вода",parts:[{t:"水",k:6}]},
+{id:83,hanzi:"菜",pinyin:"cài",ru:"цай",meaning:"блюдо, овощи",parts:null},
+{id:84,hanzi:"米饭",pinyin:"mǐfàn",ru:"мифань",meaning:"рис (варёный)",parts:[{t:"米",k:null},{t:"饭(饣+反)",k:21}]},
+{id:85,hanzi:"水果",pinyin:"shuǐguǒ",ru:"шуйго",meaning:"фрукты",parts:[{t:"水",k:6},{t:"果",k:null}]},
+{id:86,hanzi:"苹果",pinyin:"píngguǒ",ru:"пингуо",meaning:"яблоко",parts:null},
+{id:87,hanzi:"茶",pinyin:"chá",ru:"ча",meaning:"чай",parts:null},
+{id:88,hanzi:"杯子",pinyin:"bēizi",ru:"бэйцзы",meaning:"чашка, стакан",parts:[{t:"杯(木+不)",k:5},{t:"子",k:3}]},
+{id:89,hanzi:"钱",pinyin:"qián",ru:"цянь",meaning:"деньги",parts:[{t:"钅",k:24},{t:"戋",k:null}]},
+{id:90,hanzi:"飞机",pinyin:"fēijī",ru:"фэйцзи",meaning:"самолёт",parts:[{t:"飞",k:null},{t:"机(木+几)",k:5}]},
+{id:91,hanzi:"出租车",pinyin:"chūzūchē",ru:"чуцзучэ",meaning:"такси",parts:null},
+{id:92,hanzi:"电视",pinyin:"diànshì",ru:"дяньши",meaning:"телевизор",parts:null},
+{id:93,hanzi:"电脑",pinyin:"diànnǎo",ru:"дяньнао",meaning:"компьютер",parts:null},
+{id:94,hanzi:"电影",pinyin:"diànyǐng",ru:"дяньин",meaning:"фильм",parts:null},
+{id:95,hanzi:"天气",pinyin:"tiānqì",ru:"тяньци",meaning:"погода",parts:[{t:"天(一+大)",k:15},{t:"气",k:null}]},
+{id:96,hanzi:"猫",pinyin:"māo",ru:"мао",meaning:"кот",parts:[{t:"犭",k:22},{t:"苗",k:null}]},
+{id:97,hanzi:"狗",pinyin:"gǒu",ru:"гоу",meaning:"собака",parts:[{t:"犭",k:22},{t:"句",k:null}]},
+{id:98,hanzi:"东西",pinyin:"dōngxi",ru:"дунси",meaning:"вещь",parts:null},
+{id:99,hanzi:"人",pinyin:"rén",ru:"жэнь",meaning:"человек",parts:[{t:"人",k:1}]},
+{id:100,hanzi:"名字",pinyin:"míngzi",ru:"минцзы",meaning:"имя",parts:[{t:"名(夕+口)",k:4},{t:"字(宀+子)",k:3}]},
+{id:101,hanzi:"书",pinyin:"shū",ru:"шу",meaning:"книга",parts:null},
+{id:102,hanzi:"汉语",pinyin:"Hànyǔ",ru:"ханьюй",meaning:"китайский язык",parts:[{t:"汉(氵+又)",k:6},{t:"语(讠+吾)",k:17}]},
+{id:103,hanzi:"字",pinyin:"zì",ru:"цзы",meaning:"иероглиф",parts:[{t:"宀",k:null},{t:"子",k:3}]},
+{id:104,hanzi:"桌子",pinyin:"zhuōzi",ru:"чжуоцзы",meaning:"стол",parts:[{t:"桌(占+木)",k:5},{t:"子",k:3}]},
+{id:105,hanzi:"椅子",pinyin:"yǐzi",ru:"ицзы",meaning:"стул",parts:[{t:"椅(木+奇)",k:5},{t:"子",k:3}]},
+{id:106,hanzi:"谢谢",pinyin:"xièxie",ru:"сесе",meaning:"спасибо",parts:[{t:"讠",k:17},{t:"射",k:null}]},
+{id:107,hanzi:"不客气",pinyin:"bú kèqi",ru:"бу кэци",meaning:"не за что",parts:null},
+{id:108,hanzi:"再见",pinyin:"zàijiàn",ru:"цзайцзянь",meaning:"до свидания",parts:[{t:"再",k:null},{t:"见",k:12}]},
+{id:109,hanzi:"请",pinyin:"qǐng",ru:"цин",meaning:"пожалуйста, прошу",parts:[{t:"讠",k:17},{t:"青",k:null}]},
+{id:110,hanzi:"对不起",pinyin:"duìbuqǐ",ru:"дуйбуци",meaning:"извините",parts:null},
+{id:111,hanzi:"没关系",pinyin:"méi guānxi",ru:"мэй гуаньси",meaning:"ничего страшного",parts:[{t:"没(氵+殳)",k:6},{t:"关",k:null},{t:"系",k:null}]},
+{id:112,hanzi:"是",pinyin:"shì",ru:"ши",meaning:"быть, являться",parts:null},
+{id:113,hanzi:"有",pinyin:"yǒu",ru:"ю",meaning:"иметь",parts:null},
+{id:114,hanzi:"看",pinyin:"kàn",ru:"кань",meaning:"смотреть",parts:[{t:"手(изм.)",k:10},{t:"目",k:11}]},
+{id:115,hanzi:"听",pinyin:"tīng",ru:"тин",meaning:"слушать",parts:[{t:"口",k:4},{t:"斤",k:null}]},
+{id:116,hanzi:"说",pinyin:"shuō",ru:"шуо",meaning:"говорить",parts:[{t:"讠",k:17},{t:"兑",k:null}]},
+{id:117,hanzi:"读",pinyin:"dú",ru:"ду",meaning:"читать",parts:[{t:"讠",k:17},{t:"卖",k:null}]},
+{id:118,hanzi:"写",pinyin:"xiě",ru:"сье",meaning:"писать",parts:null},
+{id:119,hanzi:"看见",pinyin:"kànjiàn",ru:"каньцзянь",meaning:"увидеть",parts:[{t:"看(手+目)",k:10},{t:"见",k:12}]},
+{id:120,hanzi:"叫",pinyin:"jiào",ru:"цзяо",meaning:"звать",parts:[{t:"口",k:4},{t:"纠",k:null}]},
+{id:121,hanzi:"来",pinyin:"lái",ru:"лай",meaning:"приходить",parts:null},
+{id:122,hanzi:"回",pinyin:"huí",ru:"хуэй",meaning:"возвращаться",parts:null},
+{id:123,hanzi:"去",pinyin:"qù",ru:"цюй",meaning:"идти, уходить",parts:null},
+{id:124,hanzi:"吃",pinyin:"chī",ru:"чи",meaning:"есть, кушать",parts:[{t:"口",k:4},{t:"乞",k:null}]},
+{id:125,hanzi:"喝",pinyin:"hē",ru:"хэ",meaning:"пить",parts:[{t:"口",k:4},{t:"曷",k:null}]},
+{id:126,hanzi:"睡觉",pinyin:"shuìjiào",ru:"шуйцзяо",meaning:"спать",parts:[{t:"目",k:11},{t:"垂",k:null},{t:"见/儿(覚)",k:12}]},
+{id:127,hanzi:"打电话",pinyin:"dǎ diànhuà",ru:"да дяньхуа",meaning:"звонить по телефону",parts:[{t:"扌",k:10},{t:"丁",k:null},{t:"讠",k:17},{t:"舌",k:null}]},
+{id:128,hanzi:"做",pinyin:"zuò",ru:"цзо",meaning:"делать",parts:[{t:"亻",k:1},{t:"故",k:null}]},
+{id:129,hanzi:"买",pinyin:"mǎi",ru:"май",meaning:"покупать",parts:null},
+{id:130,hanzi:"开",pinyin:"kāi",ru:"кай",meaning:"открывать, включать",parts:null},
+{id:131,hanzi:"坐",pinyin:"zuò",ru:"цзо",meaning:"сидеть",parts:[{t:"人人",k:1},{t:"土",k:19}]},
+{id:132,hanzi:"住",pinyin:"zhù",ru:"чжу",meaning:"жить, проживать",parts:[{t:"亻",k:1},{t:"主",k:null}]},
+{id:133,hanzi:"学习",pinyin:"xuéxí",ru:"сюэси",meaning:"учиться",parts:[{t:"学(⺍冖+子)",k:3},{t:"习",k:null}]},
+{id:134,hanzi:"工作",pinyin:"gōngzuò",ru:"гунцзо",meaning:"работать, работа",parts:[{t:"工",k:null},{t:"亻",k:1},{t:"乍",k:null}]},
+{id:135,hanzi:"下雨",pinyin:"xiàyǔ",ru:"сяюй",meaning:"идёт дождь",parts:null},
+{id:136,hanzi:"爱",pinyin:"ài",ru:"ай",meaning:"любить",parts:null},
+{id:137,hanzi:"喜欢",pinyin:"xǐhuan",ru:"сихуань",meaning:"любить, нравиться",parts:null},
+{id:138,hanzi:"想",pinyin:"xiǎng",ru:"сян",meaning:"хотеть, думать",parts:[{t:"相",k:null},{t:"心",k:9}]},
+{id:139,hanzi:"认识",pinyin:"rènshi",ru:"жэньши",meaning:"знать, быть знакомым",parts:[{t:"认(讠+人)",k:17},{t:"识",k:null}]},
+{id:140,hanzi:"会",pinyin:"huì",ru:"хуэй",meaning:"уметь, мочь",parts:null},
+{id:141,hanzi:"能",pinyin:"néng",ru:"нэн",meaning:"мочь, быть способным",parts:null},
+{id:142,hanzi:"好",pinyin:"hǎo",ru:"хао",meaning:"хороший",parts:[{t:"女",k:2},{t:"子",k:3}]},
+{id:143,hanzi:"大",pinyin:"dà",ru:"да",meaning:"большой",parts:[{t:"大",k:15}]},
+{id:144,hanzi:"小",pinyin:"xiǎo",ru:"сяо",meaning:"маленький",parts:[{t:"小",k:16}]},
+{id:145,hanzi:"多",pinyin:"duō",ru:"дуо",meaning:"много",parts:null},
+{id:146,hanzi:"少",pinyin:"shǎo",ru:"шао",meaning:"мало",parts:[{t:"小",k:16},{t:"丨",k:null}]},
+{id:147,hanzi:"冷",pinyin:"lěng",ru:"лэн",meaning:"холодный",parts:null},
+{id:148,hanzi:"热",pinyin:"rè",ru:"жэ",meaning:"горячий, жаркий",parts:null},
+{id:149,hanzi:"高兴",pinyin:"gāoxìng",ru:"гаосин",meaning:"радостный, счастливый",parts:null},
+{id:150,hanzi:"漂亮",pinyin:"piàoliang",ru:"пяолян",meaning:"красивый",parts:[{t:"氵",k:6},{t:"票",k:null},{t:"亮",k:null}]},
+];
+
+/* ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ==================== */
+function requiredKeyIds(word){
+  if(!word.parts) return [];
+  return [...new Set(word.parts.filter(p=>p.k).map(p=>p.k))];
+}
+function unlockBatchOf(word){
+  const req = requiredKeyIds(word);
+  if(req.length===0) return BATCHES.length; // leftover, после всех пачек
+  return Math.max(...req.map(batchOfKey));
+}
+// распределяем слова по пачкам-разблокировки
+const WORDS_BY_BATCH = BATCHES.map(()=>[]);
+const LEFTOVER_WORDS = [];
+WORDS.forEach(w=>{
+  const ub = unlockBatchOf(w);
+  if(ub < BATCHES.length) WORDS_BY_BATCH[ub].push(w);
+  else LEFTOVER_WORDS.push(w);
+});
+// combo-слова (2+ ключей) — для теста "собери слово"
+const COMBO_WORDS = WORDS.filter(w=>requiredKeyIds(w).length>=2);
+
+function renderParts(word){
+  if(!word.parts) return `<span class="part f">без явного разбора — учим целиком</span>`;
+  return word.parts.map((p,i)=>{
+    const cls = p.k ? "part k" : "part f";
+    const label = p.k ? `${p.t} · ${keyById(p.k).meaning}` : p.t;
+    return `<span class="${cls}">${label}</span>`;
+  }).join(`<span class="plus">+</span>`);
+}
+
+/* ==================== ОБЩАЯ ЛОГИКА ВКЛАДОК ==================== */
+const titles = {keys:"Ключи HSK 1", words:"Все слова HSK 1", learn:"Режим обучения", test:"Проверка знаний"};
+document.querySelectorAll('nav.tabbar button').forEach(btn=>{
+  btn.addEventListener('click', ()=> switchTab(btn.dataset.tab));
+});
+function switchTab(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+tab).classList.add('active');
+  document.querySelectorAll('nav.tabbar button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.getElementById('screenTitle').textContent = titles[tab];
+  if(tab==='learn'){ loadLearnState(); renderLearn(); }
+  if(tab==='test' && !testState.inProgress) renderTestSetup();
+}
+
+/* ==================== ЭКРАН: КЛЮЧИ (по пачкам) ==================== */
+function renderKeys(){
+  const wrap = document.getElementById('keysList');
+  wrap.innerHTML = BATCHES.map((batch,bi)=>`
+    <h3 class="batch-title"><span class="num">${bi+1}</span>${batch.name}</h3>
+    ${batch.keys.map(k=>`
+      <div class="key-card" data-key="${k.id}">
+        <div class="key-top">
+          <div class="key-hanzi">${k.hanzi}</div>
+          <div class="key-info">
+            <div class="name">${k.meaning}</div>
+            <div class="pin">${k.pinyin} · «${k.ru}»</div>
+          </div>
+        </div>
+        <div class="key-forms">
+          ${k.forms.map(f=>`<div class="form-row"><b>${f.form}</b>${f.desc}</div>`).join('')}
+        </div>
+      </div>
+    `).join('')}
+  `).join('');
+  wrap.querySelectorAll('.key-card').forEach(card=>{
+    card.addEventListener('click', ()=> card.classList.toggle('open'));
+  });
+}
+
+/* ==================== ЭКРАН: СЛОВА ==================== */
+function renderWords(filter=""){
+  const wrap = document.getElementById('wordsList');
+  const f = filter.trim().toLowerCase();
+  const list = WORDS.filter(w=>{
+    if(!f) return true;
+    return w.hanzi.toLowerCase().includes(f) || w.pinyin.toLowerCase().includes(f) || w.meaning.toLowerCase().includes(f) || w.ru.toLowerCase().includes(f);
+  });
+  wrap.innerHTML = list.map(w=>`
+    <div class="word-card">
+      <div class="word-head">
+        <div class="word-hanzi">${w.hanzi}</div>
+        <div class="word-body">
+          <div class="word-pinyin">${w.pinyin}</div>
+          <div class="word-ru-read">чтение: «${w.ru}»</div>
+          <div class="word-meaning">${w.meaning}</div>
+        </div>
+      </div>
+      <div class="breakdown">${renderParts(w)}</div>
+    </div>
+  `).join('') || `<p style="text-align:center;color:var(--text-soft);">Ничего не найдено</p>`;
+}
+document.getElementById('wordSearch').addEventListener('input', e=>renderWords(e.target.value));
+
+/* ==================== РЕЖИМ ОБУЧЕНИЯ ==================== */
+// learnState.phase: 'key' (внутри пачки) | 'words' (разблокированные слова пачки) | 'leftover' (финальные слова без ключей) | 'done'
+let learnState = { batchIdx:0, phase:'key', keyIdxInBatch:0, wordIdx:0 };
+
+function saveLearnState(){ localStorage.setItem('hsk1_learn_v2', JSON.stringify(learnState)); }
+function loadLearnState(){
+  const s = localStorage.getItem('hsk1_learn_v2');
+  if(s){ try{ learnState = JSON.parse(s); }catch(e){} }
+}
+function resetLearn(){
+  learnState = { batchIdx:0, phase:'key', keyIdxInBatch:0, wordIdx:0 };
+  saveLearnState(); renderLearn();
+}
+
+function taughtKeyIdsUpTo(batchIdx){
+  // все ключи из пачек с индексом < batchIdx, плюс уже показанные ключи текущей пачки
+  const ids = [];
+  for(let i=0;i<batchIdx;i++) BATCHES[i].keys.forEach(k=>ids.push(k.id));
+  return ids;
+}
+
+function totalProgressPercent(){
+  let taughtKeys = 0;
+  for(let i=0;i<learnState.batchIdx;i++) taughtKeys += 4;
+  if(learnState.phase!=='key') taughtKeys += 4; else taughtKeys += learnState.keyIdxInBatch;
+  const keyPct = taughtKeys/24; // 0..1 вес ключей
+  return Math.min(100, Math.round(keyPct*40 + (learnState.phase==='leftover'||learnState.phase==='done'?60:  (learnState.batchIdx/BATCHES.length)*60 )));
+}
+
+function renderLearn(){
+  const wrap = document.getElementById('learnWrap');
+
+  if(learnState.phase === 'leftover'){
+    const list = LEFTOVER_WORDS;
+    const w = list[learnState.wordIdx];
+    if(!w){ learnState.phase='done'; saveLearnState(); return renderLearn(); }
+    wrap.innerHTML = `
+      <div class="progress">Слова для прямого запоминания: ${learnState.wordIdx+1} из ${list.length}</div>
+      <div class="progress-bar"><div class="fill" style="width:${((learnState.wordIdx+1)/list.length*100).toFixed(1)}%"></div></div>
+      <div class="flip-card">
+        <div class="badge">Запомнить целиком</div>
+        <div class="big">${w.hanzi}</div>
+        <div class="pin">${w.pinyin}</div>
+        <div class="ru">Чтение: «${w.ru}»</div>
+        <div class="meaning">${w.meaning}</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-secondary" id="prevBtn">← Назад</button>
+        <button class="btn-primary" id="nextBtn">Далее →</button>
+      </div>
+      <button class="restart-link" id="restartLearn">Начать обучение сначала</button>
+    `;
+    document.getElementById('nextBtn').addEventListener('click', ()=>{
+      if(learnState.wordIdx < list.length-1) learnState.wordIdx++;
+      else learnState.phase='done';
+      saveLearnState(); renderLearn();
+    });
+    document.getElementById('prevBtn').addEventListener('click', ()=>{
+      if(learnState.wordIdx>0) learnState.wordIdx--;
+      else { learnState.phase='words'; learnState.batchIdx=BATCHES.length-1; const words=WORDS_BY_BATCH[learnState.batchIdx]; learnState.wordIdx=Math.max(0,words.length-1); }
+      saveLearnState(); renderLearn();
+    });
+    document.getElementById('restartLearn').addEventListener('click', resetLearn);
+    return;
+  }
+
+  if(learnState.phase === 'done'){
+    wrap.innerHTML = `
+      <div class="flip-card">
+        <div class="badge">🎉 Готово</div>
+        <div class="big" style="font-size:32px;">Вы прошли все 24 ключа и 150 слов!</div>
+        <div class="desc" style="text-align:center;">Переходите в раздел «Тест», чтобы проверить себя, включая режим «собери слово из ключей».</div>
+      </div>
+      <button class="restart-link" id="restartLearn">Начать обучение сначала</button>
+    `;
+    document.getElementById('restartLearn').addEventListener('click', resetLearn);
+    return;
+  }
+
+  const batch = BATCHES[learnState.batchIdx];
+  if(!batch){ learnState.phase='leftover'; learnState.wordIdx=0; saveLearnState(); return renderLearn(); }
+
+  if(learnState.phase === 'key'){
+    const key = batch.keys[learnState.keyIdxInBatch];
+    wrap.innerHTML = `
+      <div class="progress">Пачка ${learnState.batchIdx+1} из ${BATCHES.length} · «${batch.name}» · ключ ${learnState.keyIdxInBatch+1} из ${batch.keys.length}</div>
+      <div class="progress-bar"><div class="fill" style="width:${totalProgressPercent()}%"></div></div>
+      <div class="flip-card">
+        <div class="badge">${batch.name}</div>
+        <div class="big">${key.hanzi}</div>
+        <div class="pin">${key.pinyin}</div>
+        <div class="ru">Чтение: «${key.ru}»</div>
+        <div class="meaning">${key.meaning}</div>
+        <div class="desc">${key.forms.map(f=>`<b>${f.form}</b> — ${f.desc}`).join('<br><br>')}</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-secondary" id="prevBtn">← Назад</button>
+        <button class="btn-primary" id="nextBtn">${learnState.keyIdxInBatch<batch.keys.length-1?'Следующий ключ →':'К словам пачки →'}</button>
+      </div>
+      <button class="restart-link" id="restartLearn">Начать обучение сначала</button>
+    `;
+    document.getElementById('nextBtn').addEventListener('click', ()=>{
+      if(learnState.keyIdxInBatch < batch.keys.length-1) learnState.keyIdxInBatch++;
+      else { learnState.phase='words'; learnState.wordIdx=0; }
+      saveLearnState(); renderLearn();
+    });
+    document.getElementById('prevBtn').addEventListener('click', ()=>{
+      if(learnState.keyIdxInBatch>0) learnState.keyIdxInBatch--;
+      else if(learnState.batchIdx>0){
+        learnState.batchIdx--; learnState.phase='words';
+        const words = WORDS_BY_BATCH[learnState.batchIdx];
+        learnState.wordIdx = Math.max(0, words.length-1);
+      }
+      saveLearnState(); renderLearn();
+    });
+    document.getElementById('restartLearn').addEventListener('click', resetLearn);
+    return;
+  }
+
+  // phase === 'words' — слова, разблокированные этой пачкой
+  const words = WORDS_BY_BATCH[learnState.batchIdx];
+  if(words.length===0){
+    // нет слов на этой пачке — переходим дальше
+    learnState.batchIdx++; learnState.phase='key'; learnState.keyIdxInBatch=0;
+    saveLearnState(); return renderLearn();
+  }
+  const w = words[learnState.wordIdx];
+  const req = requiredKeyIds(w);
+  const storyChips = w.parts.map(p=>{
+    if(p.k){
+      const k = keyById(p.k);
+      return `<div class="story-chip"><div class="h">${k.hanzi}</div><div class="m">${k.meaning}</div></div>`;
+    }
+    return `<div class="story-chip"><div class="h">${p.t}</div><div class="m">доп. часть</div></div>`;
+  }).join(`<span class="arrow">+</span>`);
+
+  wrap.innerHTML = `
+    <div class="progress">Пачка ${learnState.batchIdx+1} из ${BATCHES.length} · слово ${learnState.wordIdx+1} из ${words.length}, собранное из уже изученных ключей</div>
+    <div class="progress-bar"><div class="fill" style="width:${totalProgressPercent()}%"></div></div>
+    <div class="flip-card">
+      <div class="badge">Слово из ключей «${batch.name}»${learnState.batchIdx>0?' и ранее изученных':''}</div>
+      <div class="big">${w.hanzi}</div>
+      <div class="pin">${w.pinyin}</div>
+      <div class="ru">Чтение: «${w.ru}»</div>
+      <div class="meaning">${w.meaning}</div>
+      <div class="story">
+        <div class="plusrow">${storyChips}<span class="arrow">→</span><div class="story-chip"><div class="h">${w.hanzi}</div><div class="m">${w.meaning}</div></div></div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-secondary" id="prevBtn">← Назад</button>
+      <button class="btn-primary" id="nextBtn">${learnState.wordIdx<words.length-1?'Следующее слово →':'Следующая пачка ключей →'}</button>
+    </div>
+    <button class="restart-link" id="restartLearn">Начать обучение сначала</button>
+  `;
+  document.getElementById('nextBtn').addEventListener('click', ()=>{
+    if(learnState.wordIdx < words.length-1) learnState.wordIdx++;
+    else { learnState.batchIdx++; learnState.phase='key'; learnState.keyIdxInBatch=0; }
+    saveLearnState(); renderLearn();
+  });
+  document.getElementById('prevBtn').addEventListener('click', ()=>{
+    if(learnState.wordIdx>0) learnState.wordIdx--;
+    else { learnState.phase='key'; learnState.keyIdxInBatch=batch.keys.length-1; }
+    saveLearnState(); renderLearn();
+  });
+  document.getElementById('restartLearn').addEventListener('click', resetLearn);
+}
+
+/* ==================== РЕЖИМ ТЕСТА ==================== */
+let testState = { inProgress:false, questions:[], current:0, score:0, mistakes:[] };
+
+function renderTestSetup(){
+  const area = document.getElementById('testArea');
+  area.innerHTML = `
+    <div class="test-setup">
+      <h2 class="section-title" style="margin-top:0;">Настройка теста</h2>
+      <label>Количество вопросов:
+        <select id="qCount">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="150">Все возможные</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="typeMeaning" checked> Иероглиф → перевод</label>
+      <label><input type="checkbox" id="typeHanzi" checked> Перевод → иероглиф</label>
+      <label><input type="checkbox" id="typePinyin" checked> Пиньинь → иероглиф</label>
+      <label><input type="checkbox" id="typeCombo" checked> Собери слово из ключей (${COMBO_WORDS.length} слов)</label>
+      <button class="big-btn" id="startTestBtn">Начать тест</button>
+    </div>
+  `;
+  document.getElementById('startTestBtn').addEventListener('click', ()=>{
+    const count = parseInt(document.getElementById('qCount').value);
+    const types = [];
+    if(document.getElementById('typeMeaning').checked) types.push('h2m');
+    if(document.getElementById('typeHanzi').checked) types.push('m2h');
+    if(document.getElementById('typePinyin').checked) types.push('p2h');
+    if(document.getElementById('typeCombo').checked) types.push('combo');
+    if(types.length===0){ alert('Выберите хотя бы один тип вопросов'); return; }
+    startTest(count, types);
+  });
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function buildQuestion(type){
+  if(type==='combo'){
+    const w = shuffle(COMBO_WORDS)[0];
+    const req = requiredKeyIds(w).map(id=>keyById(id));
+    const question = req.map(k=>`${k.hanzi}(${k.meaning})`).join(' + ');
+    const correct = w.hanzi;
+    const distractors = shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.hanzi);
+    return { type, word:w, question, correct, options: shuffle([correct, ...distractors]) };
+  }
+  const w = shuffle(WORDS)[0];
+  let question, correct, options;
+  if(type==='h2m'){
+    question = w.hanzi; correct = w.meaning;
+    options = shuffle([correct, ...shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.meaning)]);
+  } else if(type==='m2h'){
+    question = w.meaning; correct = w.hanzi;
+    options = shuffle([correct, ...shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.hanzi)]);
+  } else {
+    question = w.pinyin; correct = w.hanzi;
+    options = shuffle([correct, ...shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.hanzi)]);
+  }
+  return { type, word:w, question, correct, options };
+}
+
+function startTest(count, types){
+  const total = Math.min(count, 150);
+  const questions = [];
+  for(let i=0;i<total;i++){
+    const type = types[Math.floor(Math.random()*types.length)];
+    if(type==='combo' && COMBO_WORDS.length===0) continue;
+    questions.push(buildQuestion(type));
+  }
+  testState = { inProgress:true, questions, current:0, score:0, mistakes:[] };
+  renderQuestion();
+}
+
+const typeHints = { h2m:"Выберите перевод этого иероглифа", m2h:"Выберите иероглиф для этого перевода", p2h:"Выберите иероглиф для этого пиньиня", combo:"Какое слово получится из этих ключей?" };
+
+function renderQuestion(){
+  const area = document.getElementById('testArea');
+  const q = testState.questions[testState.current];
+  const questionHtml = q.type==='combo'
+    ? `<div class="quiz-combo">${q.question}</div>`
+    : `<div class="quiz-hanzi">${q.question}</div>`;
+  area.innerHTML = `
+    <div class="quiz-progress">Вопрос ${testState.current+1} из ${testState.questions.length} · Правильно: ${testState.score}</div>
+    <div class="quiz-q">
+      ${questionHtml}
+      <div class="quiz-hint">${typeHints[q.type]}</div>
+      <div class="quiz-opts">
+        ${q.options.map(opt=>`<button class="opt-btn" data-val="${encodeURIComponent(opt)}">${opt}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  area.querySelectorAll('.opt-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> answerQuestion(btn, decodeURIComponent(btn.dataset.val)));
+  });
+}
+
+function answerQuestion(btn, val){
+  const q = testState.questions[testState.current];
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b=>b.disabled=true);
+  const isCorrect = val === q.correct;
+  if(isCorrect){ btn.classList.add('correct'); testState.score++; }
+  else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b=>{ if(decodeURIComponent(b.dataset.val)===q.correct) b.classList.add('correct'); });
+    testState.mistakes.push(q);
+  }
+  setTimeout(()=>{
+    testState.current++;
+    if(testState.current < testState.questions.length) renderQuestion();
+    else renderResults();
+  }, 900);
+}
+
+function renderResults(){
+  const area = document.getElementById('testArea');
+  const total = testState.questions.length;
+  const pct = Math.round(testState.score/total*100);
+  area.innerHTML = `
+    <div class="score-screen">
+      <div class="num">${testState.score} / ${total}</div>
+      <div style="color:var(--text-soft);margin-top:4px;">Правильных ответов: ${pct}%</div>
+      <button class="big-btn" id="restartTest">Пройти ещё раз</button>
+    </div>
+    ${testState.mistakes.length ? `<h2 class="section-title">Ошибки для повторения</h2>` : ''}
+    ${testState.mistakes.map(m=>`
+      <div class="mistake-item">
+        <b>${m.word.hanzi}</b> · ${m.word.pinyin} · «${m.word.ru}» — ${m.word.meaning}
+        <div class="breakdown" style="margin-top:6px;">${renderParts(m.word)}</div>
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('restartTest').addEventListener('click', renderTestSetup);
+  testState.inProgress = false;
+}
+
+/* ==================== ИНИЦИАЛИЗАЦИЯ ==================== */
+renderKeys();
+renderWords();
+loadLearnState();
+</script>
+</body>
+</html>
